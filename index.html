@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            border: 4px solid #f8f9fa;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover .profile-image {
+            transform: scale(1.1);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .profile-course {
+            color: #7f8c8d;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-icon {
+            width: 20px;
+            height: 20px;
+            color: #3498db;
+            flex-shrink: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #34495e;
+            min-width: 50px;
+        }
+
+        .detail-value {
+            color: #7f8c8d;
+            flex-grow: 1;
+        }
+
+        .email-link {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .email-link:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        .stats {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            margin: 50px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Student Profiles</h1>
+        <p>Meet our amazing students from around the world</p>
+    </div>
+
+    <div class="container" id="profileContainer">
+        <div class="loading">Loading student profiles...</div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <script>
+        // Array of student objects
+        const students = [
+            {
+                name: "Emily Chen",
+                age: 22,
+                course: "Computer Science",
+                email: "emily.chen@university.edu",
+                image: "https://images.unsplash.com/photo-1494790108755-2616b9365813?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "Marcus Johnson",
+                age: 21,
+                course: "Mechanical Engineering",
+                email: "marcus.j@university.edu",
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "Sofia Rodriguez",
+                age: 23,
+                course: "Business Administration",
+                email: "sofia.rodriguez@university.edu",
+                image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "David Kim",
+                age: 20,
+                course: "Data Science",
+                email: "david.kim@university.edu",
+                image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "Aisha Patel",
+                age: 22,
+                course: "Biomedical Engineering",
+                email: "aisha.patel@university.edu",
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "James Wilson",
+                age: 24,
+                course: "Psychology",
+                email: "james.wilson@university.edu",
+                image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "Luna Zhang",
+                age: 21,
+                course: "Graphic Design",
+                email: "luna.zhang@university.edu",
+                image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&crop=face"
+            },
+            {
+                name: "Alex Thompson",
+                age: 23,
+                course: "Environmental Science",
+                email: "alex.thompson@university.edu",
+                image: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400&h=400&fit=crop&crop=face"
+            }
+        ];
+
+        // Function to create a profile card
+        function createProfileCard(student) {
+            return `
+                <div class="profile-card">
+                    <img src="${student.image}" alt="${student.name}" class="profile-image" onerror="this.src='https://via.placeholder.com/100x100/3498db/ffffff?text=${student.name.charAt(0)}'">
+                    <h3 class="profile-name">${student.name}</h3>
+                    <div class="profile-course">${student.course}</div>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="detail-label">Age:</span>
+                            <span class="detail-value">${student.age} years old</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.84L7.25 9.035 14.394 2.08zM8.914 12.914L14.25 15.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.84L16.25 16.035 8.914 12.914z"></path>
+                            </svg>
+                            <span class="detail-label">Course:</span>
+                            <span class="detail-value">${student.course}</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value">
+                                <a href="mailto:${student.email}" class="email-link">${student.email}</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to render all profile cards
+        function renderProfiles() {
+            const container = document.getElementById('profileContainer');
+            
+            // Clear loading message
+            container.innerHTML = '';
+            
+            // Loop through students array and create cards
+            students.forEach((student, index) => {
+                setTimeout(() => {
+                    container.innerHTML += createProfileCard(student);
+                }, index * 100); // Stagger the appearance for a nice effect
+            });
+        }
+
+        // Function to display statistics
+        function displayStats() {
+            const statsContainer = document.getElementById('stats');
+            const totalStudents = students.length;
+            const averageAge = (students.reduce((sum, student) => sum + student.age, 0) / totalStudents).toFixed(1);
+            const courses = [...new Set(students.map(student => student.course))];
+            
+            statsContainer.innerHTML = `
+                <h3 style="margin-bottom: 15px;">Quick Stats</h3>
+                <p><strong>${totalStudents}</strong> students enrolled</p>
+                <p>Average age: <strong>${averageAge}</strong> years</p>
+                <p><strong>${courses.length}</strong> different courses offered</p>
+            `;
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                renderProfiles();
+                displayStats();
+            }, 500);
+        });
+
+        // Add some interactivity - click to highlight
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.profile-card')) {
+                const card = e.target.closest('.profile-card');
+                
+                // Remove previous highlights
+                document.querySelectorAll('.profile-card').forEach(c => {
+                    c.style.border = 'none';
+                });
+                
+                // Add highlight to clicked card
+                card.style.border = '3px solid #f39c12';
+                
+                // Remove highlight after 2 seconds
+                setTimeout(() => {
+                    card.style.border = 'none';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
